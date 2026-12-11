@@ -77,6 +77,17 @@ The offer appears in the Pricing section (`#founding-offer`), and "Request a fou
 - `/email-marketing-management/` is the main service page (English only). It has its own canonical URL and a Service structured-data block. Its pricing copy must match the Pricing section of `index.html`.
 - `sitemap.xml` lists every indexable page. Add new pages there and update `lastmod` when content changes.
 
+## Campaign link tagging (UTM rules)
+
+Use UTM parameters only on links we control: social posts, article CTAs, and email campaigns sent to opted-in contacts.
+
+- `utm_source`: where the link is posted, lowercase (`linkedin`, `instagram`, `tiktok`, `newsletter`)
+- `utm_medium`: the channel type (`social`, `article`, `email`)
+- `utm_campaign`: the campaign or article slug in kebab-case (`email-marketing-for-fashion-brands-2027`)
+- `utm_content` (optional): the placement (`hero-cta`, `footer-cta`, `carousel-slide-1`)
+
+Never tag the Calendly, mailto or WhatsApp links on the site itself. Those are tracked by the GA4 events in `assets/js/analytics.js`.
+
 ## Changing contact details and links
 
 Public links are in `assets/js/config.js` (email, Calendly, LinkedIn, TikTok). Several buttons link to the Calendly URL directly in `index.html`, so if the Calendly address changes, search the file for `calendly.com/anajumiati/30min` and replace each occurrence.
