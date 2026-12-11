@@ -22,11 +22,11 @@ The site is built from the ConvertID Proposal (Claude artifact "ConvertID Propos
 
 ## Before launch: checklist
 
-- [ ] **Connect the contact form** (see below). Until then the form shows a "not connected" message and does not claim to send.
+- [x] **Contact form connected** (Formspree endpoint set in `assets/js/config.js`; confirmed working by Ana, Dec 2026).
 - [ ] **Confirm the performance-fee term.** The proposal's measurement slide also states "from month 7, a 3% performance fee applies to email revenue above the 2x target". This is deliberately **not** shown on the site, because it is a commercial term not in the brief. Add it only once you have confirmed it is the offer you want to make publicly.
 - [ ] **Confirm the Work copy.** Project objectives, goals and "what we designed" counts are taken from the proposal's project slides. Check them once more before launch.
 - [ ] **Finalise `privacy.html`** with your form provider and the laws that apply to your markets (Australia, US, UK, Canada).
-- [ ] Add a canonical URL and the production domain to the `<head>` once the domain is known.
+- [x] Canonical URL and production domain are set in the `<head>` of each page.
 - [ ] Check the Calendly link and the TikTok URL work from a fresh browser.
 
 ## Replacing images
@@ -34,6 +34,8 @@ The site is built from the ConvertID Proposal (Claude artifact "ConvertID Propos
 Images are plain `<img>` tags, so to swap one, replace its `src` (and `alt`). Keep the aspect ratio: email screenshots are 600 × 1145 px, the portrait is 720 × 900 px. Export replacements as WebP or compressed JPEG to keep the page fast.
 
 ## Connecting the contact form
+
+Status: connected. The Formspree endpoint is set in `assets/js/config.js`.
 
 The site has no backend, so the form does not store or send anything by itself. To connect it:
 
@@ -69,6 +71,11 @@ The offer appears in the Pricing section (`#founding-offer`), and "Request a fou
 
 - **Hide it:** set `foundingOffer.enabled` to `false` in `assets/js/config.js`. The block is removed from the page at load.
 - **Remove it permanently:** delete the `<aside id="founding-offer">…</aside>` block from `index.html`, and delete the `Founding Client Partnership` option from the `need` select.
+
+## Service pages
+
+- `/email-marketing-management/` is the main service page (English only). It has its own canonical URL and a Service structured-data block. Its pricing copy must match the Pricing section of `index.html`.
+- `sitemap.xml` lists every indexable page. Add new pages there and update `lastmod` when content changes.
 
 ## Changing contact details and links
 
